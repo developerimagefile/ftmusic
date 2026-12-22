@@ -23,7 +23,6 @@ export const ChordsPage: React.FC = () => {
   const chordId = Number(searchParams.get('chordId') || 1); // Default Major
   const tabId = Number(searchParams.get('tabId') || 0);
   const gPos = Number(searchParams.get('gPos') || 1);
-  const pPos = Number(searchParams.get('pPos') || 1);
   const isLeftHanded = searchParams.get('lrm')?.toUpperCase() === 'L';
   const instrument =
     searchParams.get('instrument') === 'ukulele' ? 'ukulele' : 'guitar';
@@ -66,16 +65,15 @@ export const ChordsPage: React.FC = () => {
     keyId?: number;
     chordId?: number;
     gPos?: number;
-    pPos?: number;
     lrm?: boolean;
     instrument?: 'guitar' | 'ukulele';
   }) => {
     const params = new URLSearchParams(searchParams);
     params.delete('tabId');
+    params.delete('pPos');
     if (next.keyId !== undefined) params.set('keyId', String(next.keyId));
     if (next.chordId !== undefined) params.set('chordId', String(next.chordId));
     if (next.gPos !== undefined) params.set('gPos', String(next.gPos));
-    if (next.pPos !== undefined) params.set('pPos', String(next.pPos));
     if (next.lrm !== undefined) {
       if (next.lrm) params.set('lrm', 'L');
       else params.delete('lrm');
@@ -87,10 +85,7 @@ export const ChordsPage: React.FC = () => {
     setSearchParams(params);
   };
 
-  const activePiano =
-    data?.pianoPositions.find((p) => p.position === pPos) ||
-    data?.pianoPositions[0] ||
-    null;
+  const activePiano = data?.pianoPositions[0] || null;
 
   const activeGuitar =
     data?.guitarPositions.find((g) => g.position === gPos) ||
@@ -123,7 +118,7 @@ export const ChordsPage: React.FC = () => {
       <KeySidebar
         keys={keys}
         selectedKeyId={data?.keyId ?? keyId}
-        onSelectKey={(id) => updateSelection({ keyId: id, gPos: 1, pPos: 1 })}
+        onSelectKey={(id) => updateSelection({ keyId: id, gPos: 1 })}
       />
 
       <main className="main-content">
@@ -151,7 +146,7 @@ export const ChordsPage: React.FC = () => {
             <select
               value={data?.keyId ?? keyId}
               onChange={(e) =>
-                updateSelection({ keyId: Number(e.target.value), gPos: 1, pPos: 1 })
+                updateSelection({ keyId: Number(e.target.value), gPos: 1 })
               }
               className="select-input"
             >
@@ -168,7 +163,7 @@ export const ChordsPage: React.FC = () => {
             <select
               value={data?.chordId ?? chordId}
               onChange={(e) =>
-                updateSelection({ chordId: Number(e.target.value), gPos: 1, pPos: 1 })
+                updateSelection({ chordId: Number(e.target.value), gPos: 1 })
               }
               className="select-input select-chord"
             >
@@ -284,22 +279,6 @@ export const ChordsPage: React.FC = () => {
                 </div>
               </div>
             </div>
-
-            {data.pianoPositions.length > 1 && (
-              <div className="piano-pos-bar">
-                <span>Piano Voicing:</span>
-                {data.pianoPositions.map((p) => (
-                  <button
-                    key={p.id}
-                    type="button"
-                    className={`pos-btn ${(activePiano?.position ?? 1) === p.position ? 'active' : ''}`}
-                    onClick={() => updateSelection({ pPos: p.position })}
-                  >
-                    Position {p.position}
-                  </button>
-                ))}
-              </div>
-            )}
 
             <PianoKeyboard
               keys={activePiano?.keys ?? Array(34).fill('0')}

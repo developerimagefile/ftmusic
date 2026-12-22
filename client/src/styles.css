@@ -56,20 +56,19 @@ a {
   width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 16px 20px 32px;
+  padding: 8px 20px 32px;
   flex: 1;
 }
 
 /* Header */
 .site-header {
-  border-bottom: 1px solid var(--border-light);
   background: #fff;
 }
 
 .site-header-inner {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 12px 20px 6px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -80,12 +79,12 @@ a {
 .brand-left {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
 }
 
 .brand-badge {
-  height: 54px;
-  width: auto;
+  width: 78px;
+  height: auto;
   display: block;
 }
 
@@ -311,6 +310,13 @@ a {
   margin-bottom: 16px;
 }
 
+.chord-title-block {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
 .chord-heading {
   margin: 0;
   font-family: Georgia, 'Times New Roman', serif;
@@ -330,7 +336,7 @@ a {
 }
 
 .chord-spelling {
-  margin: 4px 0 0;
+  margin: 0;
   font-size: 0.9rem;
   color: #374151;
 }
@@ -371,7 +377,7 @@ a {
 .audio-controls-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 28px;
+  gap: 28px 64px;
   margin-bottom: 18px;
 }
 
@@ -436,8 +442,7 @@ a {
 .piano-image-stage {
   position: relative;
   width: 100%;
-  max-width: 605px;
-  aspect-ratio: 605 / 227;
+   aspect-ratio: 605 / 227;
   margin: 0 auto;
   user-select: none;
 }
@@ -1038,7 +1043,8 @@ a {
   }
 
   .brand-badge {
-    height: 44px;
+    width: 46px;
+    height: auto;
   }
 
   .brand-right {

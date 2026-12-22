@@ -11,7 +11,7 @@ export function SiteHeader() {
         <div className="brand-left">
           <NavLink to="/chords" className="brand-logo-link" aria-label="Flame Tree Music Home">
             <img
-              src="/images/FlameTreeMusicWebLogo.png"
+              src="/images/flame_tree_music.png"
               alt="Flame Tree Music"
               className="brand-badge"
             />
