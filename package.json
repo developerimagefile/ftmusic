@@ -1,0 +1,12 @@
+{
+  "name": "flametreemusic",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Flame Tree Music - React 19 + TypeScript + Read-only MySQL API",
+  "scripts": {
+    "install:all": "npm install --prefix server && npm install --prefix client",
+    "dev": "npm run dev --prefix server & npm run dev --prefix client",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "start": "npm run start --prefix server"
+  }
+}
