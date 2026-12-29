@@ -126,7 +126,7 @@ a {
   font-weight: 400;
   color: var(--brand-red);
 }
-
+ 
 .nav-links {
   display: flex;
   align-items: center;
@@ -149,8 +149,7 @@ a {
   color: var(--brand-red);
   border-bottom-color: var(--brand-red);
 }
-
-.brand-right {
+ .brand-right {
   display: flex;
   align-items: center;
   gap: 12px;
