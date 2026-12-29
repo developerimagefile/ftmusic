@@ -32,7 +32,7 @@ const BOOK_LIST = [
  
   {
     title: 'Scales &amp; Modes',
-    image: 'https://www.flametreepublishing.com/ProductImages/scales-&amp;-modes-isbn-9781847866547.1.jpg',
+    image: 'https://www.flametreepublishing.com/ProductImages/scales-&-modes-isbn-9781847866547.1.jpg',
     url: 'https://www.flametreepublishing.com/scales-&amp;-modes-isbn-9781847866547.html',
   },
   {

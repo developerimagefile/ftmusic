@@ -192,7 +192,7 @@ a {
 }
 
 .workspace-grid.scales-layout {
-  grid-template-columns: 78px minmax(0, 1fr);
+  grid-template-columns: 78px minmax(0, 1fr) 420px;
 }
 
 .promo-footer {
@@ -761,68 +761,169 @@ a {
 }
 
 /* Scales & Examples */
-.scale-desc {
-  margin: 0 0 16px;
-  color: var(--text-muted);
-  font-size: 0.95rem;
+.scale-pattern-box {
+  background: #f4f5f6;
+  padding: 12px 18px;
+  border-radius: var(--radius-sm);
+  margin-bottom: 18px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: #111827;
+  line-height: 1.65;
 }
 
-.scale-cards-grid {
+.scale-pattern-row {
+  display: grid;
+  grid-template-columns: 145px minmax(0, 1fr);
+  gap: 8px;
+}
+
+.scale-pattern-label {
+  text-align: right;
+  color: #374151;
+}
+
+.scale-audio-row {
   display: flex;
-  flex-direction: column;
-  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
   margin-bottom: 16px;
 }
 
-.scale-card {
-  border: 1px solid var(--border-light);
-  border-radius: var(--radius-md);
-  padding: 14px 16px;
-  background: #fff;
+.scale-piano-stage {
+  position: relative;
+  width: 100%;
+  max-width: 485px;
+  aspect-ratio: 485 / 243;
+  margin: 0 auto;
+  user-select: none;
 }
 
-.scale-card-title {
-  margin: 0 0 10px;
-  font-size: 1rem;
-  color: var(--brand-red);
+.scale-piano-bg {
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
-.scale-card-title span {
+.scale-key-dot {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.scale-key-dot.is-white {
+  top: 66%;
+}
+
+.scale-key-dot.is-black {
+  top: 34%;
+  z-index: 2;
+}
+
+.scale-finger-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px 16px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  font-weight: 500;
   color: #111827;
+}
+
+.scale-finger-legend-title {
   font-weight: 600;
 }
 
-.scale-table-scroll {
-  overflow-x: auto;
+.scale-finger-legend-items {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
-.scale-pattern-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.88rem;
+.scale-finger-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
 }
 
-.scale-pattern-table th,
-.scale-pattern-table td {
-  border: 1px solid var(--border-light);
-  padding: 6px 10px;
+.scales-notation-panel {
+  border-left: 1px solid var(--border-light);
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   text-align: center;
 }
 
-.scale-pattern-table th {
-  text-align: left;
-  background: var(--bg-subtle);
-  white-space: nowrap;
-  width: 140px;
+.scale-notation-block {
+  width: 100%;
+  max-width: 406px;
+  margin-bottom: 18px;
 }
 
-.finger-cell {
-  color: var(--brand-red);
+.scale-notation-heading {
+  font-size: 0.9rem;
+  font-weight: 500;
+  color: #111827;
+  margin-bottom: 6px;
+}
+
+.scale-staff-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 406 / 220;
+  background-image: url(/images/scale-bg.png);
+  background-repeat: no-repeat;
+  background-position: 0 9.09%;
+  background-size: 100% 82.73%;
+  overflow: hidden;
+}
+
+.scale-notes-row {
+  display: flex;
+  padding-left: 10.34%;
+  height: 40.91%;
+}
+
+.scale-tabs-row {
+  display: flex;
+  padding-left: 10.34%;
+  margin-top: 9.09%;
+  height: 40.91%;
+}
+
+.scale-staff-cell {
+  flex: 1 1 0;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.scale-staff-cell img {
+  width: 100%;
+  max-width: 25px;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+.scale-notation-title {
+  margin: 4px 0 6px;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 1.45rem;
   font-weight: 700;
+  color: #111827;
 }
 
-.tab-cell {
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+.scale-help-link {
+  color: #127ac1;
+  margin-top: 4px;
 }
 
 .examples-search-panel {
@@ -988,7 +1089,7 @@ a {
   }
 
   .workspace-grid.scales-layout {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) 370px;
   }
 }
 
@@ -1007,6 +1108,18 @@ a {
   .workspace-grid {
     grid-template-columns: minmax(270px, 310px) minmax(0, 1fr);
     gap: 20px;
+  }
+
+  .workspace-grid.scales-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .scales-notation-panel {
+    grid-column: 1 / -1;
+    border-left: none;
+    border-top: 1px solid var(--border-light);
+    padding-left: 0;
+    padding-top: 20px;
   }
 
   .main-content {

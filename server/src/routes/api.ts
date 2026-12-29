@@ -283,14 +283,6 @@ apiRouter.get('/scales/lookup', async (req: Request, res: Response) => {
       return;
     }
 
-    const parseTokens = (raw: string): string[] =>
-      raw
-        ? raw
-            .trim()
-            .split(/\s+/)
-            .filter(Boolean)
-        : [];
-
     // PatternUp/PatternDown are 2-char fixed-width note tokens (e.g. "C D E F G A B C ")
     const parseNotes = (raw: string): string[] => {
       if (!raw) return [];
@@ -301,6 +293,141 @@ apiRouter.get('/scales/lookup', async (req: Request, res: Response) => {
       }
       return notes;
     };
+
+    const accidentalCode = (qual: string): string => {
+      switch (qual) {
+        case 'b':
+        case 'n':
+          return qual;
+        case '#':
+          return 's';
+        case 'x':
+          return 'ss';
+        case '~':
+          return 'bb';
+        default:
+          return '';
+      }
+    };
+
+    const buildScaleNoteImages = (
+      patternUp: string,
+      patternDown: string
+    ): { noteImagesUp: string[]; noteImagesDown: string[] } => {
+      const noteImagesUp: string[] = [];
+      const noteImagesDown: string[] = [];
+      let sfx = '';
+      let lastNote = '';
+
+      for (let i = 0; i < patternUp.length; i += 2) {
+        const token = patternUp.slice(i, i + 2);
+        const note = token[0] || '';
+        const qual = token[1] || ' ';
+        if (!note.trim()) continue;
+
+        if (i > 1 && note === 'C' && lastNote !== 'C') {
+          sfx = sfx === '' ? '2' : '3';
+        }
+        lastNote = note;
+        noteImagesUp.push(`/images/scaleNotes/${note}${accidentalCode(qual)}${sfx}.png`);
+      }
+
+      for (let i = 0; i < patternDown.length; i += 2) {
+        const token = patternDown.slice(i, i + 2);
+        const note = token[0] || '';
+        const qual = token[1] || ' ';
+        if (!note.trim()) continue;
+
+        noteImagesDown.push(`/images/scaleNotes/${note}${accidentalCode(qual)}${sfx}.png`);
+
+        if (i + 2 < patternDown.length) {
+          const nextNote = patternDown[i + 2] || '';
+          if (note === 'C' && nextNote !== 'C') {
+            if (sfx === '3') sfx = '2';
+            else if (sfx === '2') sfx = '';
+          }
+        }
+      }
+
+      return { noteImagesUp, noteImagesDown };
+    };
+
+    const reverseGuitarString = (s: string): string => {
+      const map: Record<string, string> = {
+        '6': '1',
+        '5': '2',
+        '4': '3',
+        '3': '4',
+        '2': '5',
+        '1': '6',
+      };
+      return map[s] || s;
+    };
+
+    const parseScaleTabs = (raw: string): { tabs: string[]; tabImages: string[] } => {
+      const tabs: string[] = [];
+      const tabImages: string[] = [];
+      if (!raw) return { tabs, tabImages };
+      for (let i = 0; i + 2 < raw.length; i += 3) {
+        const strNum = reverseGuitarString(raw[i]);
+        const fret = raw.slice(i + 1, i + 3).trim();
+        if (!strNum || !fret) continue;
+        const token = `${strNum}-${fret}`;
+        tabs.push(token);
+        tabImages.push(`/images/scaleTabs/s${token}.png`);
+      }
+      return { tabs, tabImages };
+    };
+
+    const keyRootMidi: Record<string, number> = {
+      C: 24,
+      'C#/Db': 25,
+      D: 26,
+      'D#/Eb': 27,
+      E: 28,
+      F: 29,
+      'F#/Gb': 30,
+      G: 31,
+      'G#/Ab': 32,
+      A: 33,
+      'A#/Bb': 34,
+      B: 35,
+    };
+
+    const notesUp = parseNotes(row.PatternUp);
+    const notesDown = parseNotes(row.PatternDown);
+    const { noteImagesUp, noteImagesDown } = buildScaleNoteImages(
+      row.PatternUp || '',
+      row.PatternDown || ''
+    );
+    const tabUp = parseScaleTabs(row.GuitarTabUp || '');
+    const tabDown = parseScaleTabs(row.GuitarTabDown || '');
+    const pianoFingeringUp = row.PianoFingeringUp
+      ? row.PianoFingeringUp.trim().split('')
+      : [];
+    const pianoFingeringDown = row.PianoFingeringDown
+      ? row.PianoFingeringDown.trim().split('')
+      : [];
+
+    const pianoKeys = Array<string>(25).fill('');
+    const rootMidi = keyRootMidi[cleanHtmlText(row.keyShort)] ?? 24;
+    const ascPattern = String(row.AscendingPattern || '');
+    let currentMidi = rootMidi;
+    for (let i = 0; i < notesUp.length; i++) {
+      if (i > 0) {
+        currentMidi += Number(ascPattern[i - 1] || 0);
+      }
+      const img = noteImagesUp[i] || '';
+      let adjustedMidi = currentMidi;
+      if (img.includes('ss')) adjustedMidi += 1;
+      else if (img.includes('bb')) adjustedMidi -= 1;
+
+      const idx = adjustedMidi - 24;
+      const finger = pianoFingeringUp[i];
+      if (idx >= 0 && idx < 25 && finger) {
+        pianoKeys[idx] = finger;
+      }
+    }
 
     res.json({
       sfId: row.Id,
@@ -317,12 +444,17 @@ apiRouter.get('/scales/lookup', async (req: Request, res: Response) => {
       flatOrSharp: row.IsMinor ? row.MinFlatOrSharp : row.FlatOrSharp,
       patternUpRaw: row.PatternUp,
       patternDownRaw: row.PatternDown,
-      notesUp: parseNotes(row.PatternUp),
-      notesDown: parseNotes(row.PatternDown),
-      pianoFingeringUp: row.PianoFingeringUp ? row.PianoFingeringUp.trim().split('') : [],
-      pianoFingeringDown: row.PianoFingeringDown ? row.PianoFingeringDown.trim().split('') : [],
-      guitarTabUp: parseTokens(row.GuitarTabUp),
-      guitarTabDown: parseTokens(row.GuitarTabDown),
+      notesUp,
+      notesDown,
+      noteImagesUp,
+      noteImagesDown,
+      pianoFingeringUp,
+      pianoFingeringDown,
+      pianoKeys,
+      guitarTabUp: tabUp.tabs,
+      guitarTabDown: tabDown.tabs,
+      tabImagesUp: tabUp.tabImages,
+      tabImagesDown: tabDown.tabImages,
       audio: {
         pianoMp3: `/scales/${row.Id}p.mp3`,
         pianoOgg: `/scales/${row.Id}p.ogg`,

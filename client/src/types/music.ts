@@ -89,10 +89,15 @@ export interface ScaleLookupResult {
   patternDownRaw: string;
   notesUp: string[];
   notesDown: string[];
+  noteImagesUp: string[];
+  noteImagesDown: string[];
   pianoFingeringUp: string[];
   pianoFingeringDown: string[];
+  pianoKeys: string[];
   guitarTabUp: string[];
   guitarTabDown: string[];
+  tabImagesUp: string[];
+  tabImagesDown: string[];
   audio: {
     pianoMp3: string;
     pianoOgg: string;
