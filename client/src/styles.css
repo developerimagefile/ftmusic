@@ -22,7 +22,7 @@
 body {
   margin: 0;
   font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  font-weight: 600;
+  font-weight: 400;
   font-size: 16px;
   line-height: 1;
   letter-spacing: 0;
@@ -335,7 +335,7 @@ a {
 
 .chord-key-big,
 .chord-type-title {
-  font-size: 4.375rem;
+  font-size: 3.375rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0;
@@ -593,7 +593,7 @@ a {
   width: 100%;
   max-width: 280px;
   background: #f5f5f5;
-  padding: 12px 14px 16px;
+  padding: 5px;
   border-radius: var(--radius-sm);
 }
 
@@ -629,15 +629,19 @@ a {
 
 .bass-label-col {
   width: 22px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+  position: relative;
 }
 
 .fret-number-badge {
-  font-size: 0.82rem;
+  position: absolute;
+  top: 7%;
+  left: 0;
+  width: 100%;
+  height: 18.6%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
   font-weight: 700;
   color: #111827;
 }
@@ -668,8 +672,19 @@ a {
 }
 
 .fret-row-overlay {
+  position: relative;
   display: grid;
   height: 18.6%;
+}
+
+.barre-bar {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 14px;
+  background: #000000;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .fret-cell {
@@ -679,6 +694,8 @@ a {
 }
 
 .finger-dot {
+  position: relative;
+  z-index: 2;
   width: 28px;
   height: 28px;
   border-radius: 50%;
@@ -692,10 +709,6 @@ a {
   align-items: center;
   justify-content: center;
   box-shadow: 0 2px 4px rgba(0, 0, 0, 0.35);
-}
-
-.finger-dot.is-barre {
-  background: #111827;
 }
 
 .diagram-help-link {

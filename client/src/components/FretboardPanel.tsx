@@ -178,33 +178,66 @@ export const FretboardPanel: React.FC<FretboardPanelProps> = ({
                   />
 
                   {/* 5 Fret rows */}
-                  {[0, 1, 2, 3, 4].map((fretIdx) => (
-                    <div
-                      key={`fret-${fretIdx}`}
-                      className="fret-row-overlay"
-                      style={{ gridTemplateColumns: `repeat(${stringCount}, 1fr)` }}
-                    >
-                      {stringOrder.map((sIdx) => {
-                        const val = activePos.strings[sIdx]?.[fretIdx] ?? 0;
-                        const noteCode = activePos.stringNotes[sIdx];
-                        const showDot = val >= 1 && val <= 6;
-                        return (
-                          <div key={`cell-${sIdx}-${fretIdx}`} className="fret-cell">
-                            {showDot && (
-                              <button
-                                type="button"
-                                className={`finger-dot ${val === 6 ? 'is-barre' : ''}`}
-                                onClick={() => noteCode && onPlayStringNote?.(noteCode)}
-                                title={`Finger ${val === 6 ? 'Barre' : val}`}
-                              >
-                                {val === 6 ? '—' : val}
-                              </button>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ))}
+                  {[0, 1, 2, 3, 4].map((fretIdx) => {
+                    const rowVals = stringOrder.map(
+                      (sIdx) => activePos.strings[sIdx]?.[fretIdx] ?? 0
+                    );
+                    const firstBarrePos = rowVals.indexOf(6);
+                    const lastBarrePos = rowVals.lastIndexOf(6);
+                    let barreStyle: React.CSSProperties | undefined;
+
+                    if (firstBarrePos !== -1) {
+                      const hasLeftDot =
+                        firstBarrePos > 0 &&
+                        rowVals[firstBarrePos - 1] >= 1 &&
+                        rowVals[firstBarrePos - 1] <= 5;
+                      const hasRightDot =
+                        lastBarrePos < stringCount - 1 &&
+                        rowVals[lastBarrePos + 1] >= 1 &&
+                        rowVals[lastBarrePos + 1] <= 5;
+                      const startPct =
+                        ((hasLeftDot ? firstBarrePos - 0.5 : firstBarrePos + 0.15) /
+                          stringCount) *
+                        100;
+                      const endPct =
+                        ((hasRightDot ? lastBarrePos + 1.5 : lastBarrePos + 0.85) /
+                          stringCount) *
+                        100;
+                      barreStyle = {
+                        left: `${startPct}%`,
+                        width: `${endPct - startPct}%`,
+                      };
+                    }
+
+                    return (
+                      <div
+                        key={`fret-${fretIdx}`}
+                        className="fret-row-overlay"
+                        style={{ gridTemplateColumns: `repeat(${stringCount}, 1fr)` }}
+                      >
+                        {barreStyle && <div className="barre-bar" style={barreStyle} />}
+                        {stringOrder.map((sIdx) => {
+                          const val = activePos.strings[sIdx]?.[fretIdx] ?? 0;
+                          const noteCode = activePos.stringNotes[sIdx];
+                          const showDot = val >= 1 && val <= 5;
+                          return (
+                            <div key={`cell-${sIdx}-${fretIdx}`} className="fret-cell">
+                              {showDot && (
+                                <button
+                                  type="button"
+                                  className="finger-dot"
+                                  onClick={() => noteCode && onPlayStringNote?.(noteCode)}
+                                  title={`Finger ${val}`}
+                                >
+                                  {val}
+                                </button>
+                              )}
+                            </div>
+                          );
+                        })}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
             </div>
