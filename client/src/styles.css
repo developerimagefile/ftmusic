@@ -610,6 +610,11 @@ a {
   margin-bottom: 4px;
 }
 
+.string-markers-row.is-lh {
+  margin-left: 0;
+  margin-right: 28px;
+}
+
 .string-marker-btn {
   border: none;
   background: none;

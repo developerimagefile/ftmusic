@@ -122,7 +122,7 @@ export const FretboardPanel: React.FC<FretboardPanelProps> = ({
             <div className="fretboard-stage">
               {/* Open / Muted string markers */}
               <div
-                className="string-markers-row"
+                className={`string-markers-row ${isLeftHanded ? 'is-lh' : ''}`}
                 style={{ gridTemplateColumns: `repeat(${stringCount}, 1fr)` }}
               >
                 {stringOrder.map((sIdx) => {
