@@ -162,9 +162,6 @@ export const FretboardPanel: React.FC<FretboardPanelProps> = ({
                   {activePos.fretNumber > 1 && (
                     <span className="fret-number-badge">{activePos.fretNumber}</span>
                   )}
-                  <span className="bass-e-label">
-                    {instrument === 'guitar' ? 'BASS E STRING' : 'BASS G STRING'}
-                  </span>
                 </div>
 
                 <div

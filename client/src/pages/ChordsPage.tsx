@@ -206,7 +206,9 @@ export const ChordsPage: React.FC = () => {
 
             <div className="audio-controls-row">
               <div className="audio-group">
-                <h2 className="audio-group-title">Listen to Piano</h2>
+                <h2 className="audio-group-title">
+                  Listen to <span className="text-brand">Piano</span>
+                </h2>
                 <div className="audio-btn-pair">
                   <button
                     type="button"
@@ -243,7 +245,10 @@ export const ChordsPage: React.FC = () => {
 
               <div className="audio-group audio-group-guitar-desktop">
                 <h2 className="audio-group-title">
-                  Listen to {instrument === 'ukulele' ? 'Ukulele' : 'Guitar'}
+                  Listen to{' '}
+                  <span className="text-brand">
+                    {instrument === 'ukulele' ? 'Ukulele' : 'Guitar'}
+                  </span>
                 </h2>
                 <div className="audio-btn-pair">
                   <button
@@ -291,7 +296,10 @@ export const ChordsPage: React.FC = () => {
       {data && (
         <div className="audio-group audio-group-guitar-mobile">
           <h2 className="audio-group-title">
-            Listen to {instrument === 'ukulele' ? 'Ukulele' : 'Guitar'}
+            Listen to{' '}
+            <span className="text-brand">
+              {instrument === 'ukulele' ? 'Ukulele' : 'Guitar'}
+            </span>
           </h2>
           <div className="audio-btn-pair">
             <button
