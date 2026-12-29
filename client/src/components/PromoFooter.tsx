@@ -1,23 +1,44 @@
 const BOOK_LIST = [
   {
     title: 'Advanced Guitar Chords',
-    image: '/images/chord_books.png',
-    url: 'https://www.flametreepublishing.com/Easy-to-Use-Book-Series-List.html',
+    image: 'https://www.flametreepublishing.com/ProductImages/advanced-guitar-chords-isbn-9781847869494.1.jpg',
+    url: 'https://www.flametreepublishing.com/advanced-guitar-chords-isbn-9781847869494.html',
   },
   {
+    title: "Advanced Piano Chords",
+    image: 'https://www.flametreepublishing.com/ProductImages/advanced-piano-chords-isbn-9780857753755.1.jpg',
+    url: 'https://www.flametreepublishing.com/advanced-piano-chords-isbn-9780857753755.html',
+  },
+   {
     title: "Beginner's Guide to Reading Music",
-    image: '/images/chord_books2.jpg',
-    url: 'https://www.flametreepublishing.com/Easy-to-Use-Book-Series-List.html',
+    image: 'https://www.flametreepublishing.com/ProductImages/beginners-guide-to-reading-music-isbn-9781847869500.1.jpg',
+    url: 'https://www.flametreepublishing.com/beginners-guide-to-reading-music-isbn-9781847869500.html',
   },
   {
-    title: 'Chords for Kids',
-    image: '/images/books-3col.png',
-    url: 'https://www.flametreepublishing.com/Easy-to-Use-Book-Series-List.html',
+    title: 'Chords For Kids',
+    image: 'https://www.flametreepublishing.com/ProductImages/chords-for-kids-isbn-9781847866554.1.jpg',
+    url: 'https://www.flametreepublishing.com/chords-for-kids-isbn-9781847866554.html',
   },
   {
-    title: 'How to Use Popular Chords',
-    image: '/images/chord_books_mobile.jpg',
-    url: 'https://www.flametreepublishing.com/How-to-Use-Popular-Chords-ISBN-9781787552982.html',
+    title: 'How To Play Electric Guitar',
+    image: 'https://www.flametreepublishing.com/ProductImages/how-to-play-electric-guitar-isbn-9781847867162.1.jpg',
+    url: 'https://www.flametreepublishing.com/how-to-play-electric-guitar-isbn-9781847867162.html',
+  },
+  {
+    title: 'How To Read Music',
+    image: 'https://www.flametreepublishing.com/ProductImages/how-to-read-music-isbn-9781847863058.1.jpg',
+    url: 'https://www.flametreepublishing.com/how-to-read-music-isbn-9781847863058.html',
+  },
+ 
+  {
+    title: 'Scales &amp; Modes',
+    image: 'https://www.flametreepublishing.com/ProductImages/scales-&amp;-modes-isbn-9781847866547.1.jpg',
+    url: 'https://www.flametreepublishing.com/scales-&amp;-modes-isbn-9781847866547.html',
+  },
+  {
+    title: 'How To Play Bass Guitar',
+    image: 'https://www.flametreepublishing.com/ProductImages/how-to-play-bass-guitar-isbn-9781847867025.1.jpg',
+    url: 'https://www.flametreepublishing.com/how-to-play-bass-guitar-isbn-9781847867025.html',
   },
 ];
 
